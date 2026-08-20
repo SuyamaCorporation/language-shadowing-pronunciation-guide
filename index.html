@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英語 シャドーイング 発音 ガイド（IPA表記付き）</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .ipa { font-family: 'Noto Sans', 'Arial Unicode MS', sans-serif; }
+  .sound-card { transition: transform 0.15s, box-shadow 0.15s; }
+  .sound-card:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+  .tab-btn.active { background: #4f46e5; color: white; }
+</style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen font-sans">
+<div class="max-w-5xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold text-center mb-2">英語 シャドーイング 発音 ガイド</h1>
+  <p class="text-center text-gray-400 text-sm mb-8">IPA（国際音声記号）付き発音練習。日本人が苦手な音を攻略しましょう。</p>
+
+  <!-- Tabs -->
+  <div class="flex gap-2 mb-6 overflow-x-auto pb-1" role="tablist" aria-label="セクション選択">
+    <button class="tab-btn active text-sm px-4 py-2 rounded-full bg-gray-800 whitespace-nowrap" onclick="showTab('sounds')" role="tab" aria-selected="true" aria-controls="tab-sounds">発音問題</button>
+    <button class="tab-btn text-sm px-4 py-2 rounded-full bg-gray-800 whitespace-nowrap" onclick="showTab('phrases')" role="tab" aria-selected="false" aria-controls="tab-phrases">フレーズ一覧</button>
+    <button class="tab-btn text-sm px-4 py-2 rounded-full bg-gray-800 whitespace-nowrap" onclick="showTab('practice')" role="tab" aria-selected="false" aria-controls="tab-practice">練習フレーズ追加</button>
+  </div>
+
+  <!-- Tab: Sounds -->
+  <div id="tab-sounds" role="tabpanel" aria-labelledby="tab-btn-sounds">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <div class="sound-card bg-gray-900 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-red-400">L vs R</h2>
+          <span class="ipa text-2xl text-gray-300">/l/ vs /r/</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">L の発音</div>
+            <div class="ipa text-lg font-bold">/l/</div>
+            <div class="text-xs text-gray-300 mt-2">舌先を上の歯の裏につける。舌は上顎に軽く触れる。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">light /laɪt/</span>, <span class="ipa">love /lʌv/</span>, <span class="ipa">play /pleɪ/</span></div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">R の発音</div>
+            <div class="ipa text-lg font-bold">/r/</div>
+            <div class="text-xs text-gray-300 mt-2">舌をどこにもつけず、舌先を軽く後ろに引く。唇をすぼめる。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">right /raɪt/</span>, <span class="ipa">road /roʊd/</span>, <span class="ipa">pray /preɪ/</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 mb-3">
+          <div class="text-xs text-gray-400 mb-2">ミニマルペア（最小対語）</div>
+          <div class="grid grid-cols-3 gap-1 text-xs text-center">
+            <span class="text-gray-400">L</span><span></span><span class="text-gray-400">R</span>
+            <span class="ipa">light</span><span class="text-gray-500">vs</span><span class="ipa">right</span>
+            <span class="ipa">lock</span><span class="text-gray-500">vs</span><span class="ipa">rock</span>
+            <span class="ipa">play</span><span class="text-gray-500">vs</span><span class="ipa">pray</span>
+            <span class="ipa">glass</span><span class="text-gray-500">vs</span><span class="ipa">grass</span>
+          </div>
+        </div>
+        <button onclick="speakText('light, right, lock, rock, play, pray')" class="w-full bg-indigo-700 hover:bg-indigo-600 rounded-lg py-2 text-sm" aria-label="L vs R 例文を音声再生">▶ 音声再生</button>
+      </div>
+
+      <div class="sound-card bg-gray-900 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-emerald-400">TH 発音</h2>
+          <span class="ipa text-2xl text-gray-300">/θ/ /ð/</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">無声TH /θ/</div>
+            <div class="ipa text-lg font-bold">/θ/</div>
+            <div class="text-xs text-gray-300 mt-2">舌先を上下の歯の間に軽く挟み、息を吐く（声は出さない）。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">think /θɪŋk/</span>, <span class="ipa">three /θriː/</span>, <span class="ipa">bath /bæθ/</span></div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">有声TH /ð/</div>
+            <div class="ipa text-lg font-bold">/ð/</div>
+            <div class="text-xs text-gray-300 mt-2">舌先を歯間に挟みながら声を出す（振動あり）。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">this /ðɪs/</span>, <span class="ipa">the /ðə/</span>, <span class="ipa">breathe /briːð/</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 mb-3 text-xs text-yellow-300">
+          NG注意: 「ザ」「ス」で代用しがちだが、舌を歯に挟むのが重要。
+        </div>
+        <button onclick="speakText('I think this is the right thing to do')" class="w-full bg-indigo-700 hover:bg-indigo-600 rounded-lg py-2 text-sm" aria-label="TH例文を音声再生">▶ 音声再生</button>
+      </div>
+
+      <div class="sound-card bg-gray-900 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-yellow-400">V vs B</h2>
+          <span class="ipa text-2xl text-gray-300">/v/ vs /b/</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">V の発音 /v/</div>
+            <div class="ipa text-lg font-bold">/v/</div>
+            <div class="text-xs text-gray-300 mt-2">上の歯を下唇に軽く当て、声を出しながら息を送る。摩擦音。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">very /veri/</span>, <span class="ipa">voice /vɔɪs/</span>, <span class="ipa">live /lɪv/</span></div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">B の発音 /b/</div>
+            <div class="ipa text-lg font-bold">/b/</div>
+            <div class="text-xs text-gray-300 mt-2">両唇を合わせてから一気に開放する。破裂音。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">best /best/</span>, <span class="ipa">boat /boʊt/</span>, <span class="ipa">globe /gloʊb/</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 mb-3">
+          <div class="text-xs text-gray-400 mb-2">ミニマルペア</div>
+          <div class="grid grid-cols-3 gap-1 text-xs text-center">
+            <span class="ipa">very</span><span class="text-gray-500">vs</span><span class="ipa">berry</span>
+            <span class="ipa">vest</span><span class="text-gray-500">vs</span><span class="ipa">best</span>
+            <span class="ipa">vat</span><span class="text-gray-500">vs</span><span class="ipa">bat</span>
+          </div>
+        </div>
+        <button onclick="speakText('very berry, vest best, voice boys')" class="w-full bg-indigo-700 hover:bg-indigo-600 rounded-lg py-2 text-sm" aria-label="V vs B例文を音声再生">▶ 音声再生</button>
+      </div>
+
+      <div class="sound-card bg-gray-900 rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold text-purple-400">æ vs ʌ</h2>
+          <span class="ipa text-2xl text-gray-300">/æ/ vs /ʌ/</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">æ（アとエの中間）</div>
+            <div class="ipa text-lg font-bold">/æ/</div>
+            <div class="text-xs text-gray-300 mt-2">口を横に広げ、舌を下げる。「ア」と「エ」の中間の音。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">cat /kæt/</span>, <span class="ipa">bad /bæd/</span>, <span class="ipa">hand /hænd/</span></div>
+          </div>
+          <div class="bg-gray-800 rounded-lg p-3">
+            <div class="text-xs text-gray-400 mb-1">ʌ（短いア）</div>
+            <div class="ipa text-lg font-bold">/ʌ/</div>
+            <div class="text-xs text-gray-300 mt-2">口をあまり開けず、短く「ア」。日本語の「ア」に近い。</div>
+            <div class="mt-2 text-xs text-indigo-300">例: <span class="ipa">cut /kʌt/</span>, <span class="ipa">bud /bʌd/</span>, <span class="ipa">fun /fʌn/</span></div>
+          </div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 mb-3">
+          <div class="text-xs text-gray-400 mb-2">ミニマルペア</div>
+          <div class="grid grid-cols-3 gap-1 text-xs text-center">
+            <span class="ipa">cat</span><span class="text-gray-500">vs</span><span class="ipa">cut</span>
+            <span class="ipa">bad</span><span class="text-gray-500">vs</span><span class="ipa">bud</span>
+            <span class="ipa">ran</span><span class="text-gray-500">vs</span><span class="ipa">run</span>
+          </div>
+        </div>
+        <button onclick="speakText('cat cut, bad bud, ran run, hand fun')" class="w-full bg-indigo-700 hover:bg-indigo-600 rounded-lg py-2 text-sm" aria-label="æ vs ʌ 例文を音声再生">▶ 音声再生</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab: Phrases -->
+  <div id="tab-phrases" class="hidden" role="tabpanel">
+    <div class="bg-gray-900 rounded-2xl p-6">
+      <h2 class="text-lg font-semibold mb-4">よく使うフレーズ（IPA付き）</h2>
+      <div class="space-y-3" id="phrase-list"></div>
+    </div>
+  </div>
+
+  <!-- Tab: Practice -->
+  <div id="tab-practice" class="hidden" role="tabpanel">
+    <div class="bg-gray-900 rounded-2xl p-6 mb-6">
+      <h2 class="text-lg font-semibold mb-4">練習フレーズを追加</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
+        <div>
+          <label for="pr-en" class="block text-xs text-gray-400 mb-1">英文フレーズ</label>
+          <input id="pr-en" type="text" placeholder="How are you doing?" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" aria-label="英文フレーズ">
+        </div>
+        <div>
+          <label for="pr-ipa" class="block text-xs text-gray-400 mb-1">IPA表記（任意）</label>
+          <input id="pr-ipa" type="text" placeholder="haʊ ər juː duɪŋ" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 ipa" aria-label="IPA表記">
+        </div>
+        <div>
+          <label for="pr-ja" class="block text-xs text-gray-400 mb-1">日本語訳（任意）</label>
+          <input id="pr-ja" type="text" placeholder="元気ですか？" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-indigo-500" aria-label="日本語訳">
+        </div>
+      </div>
+      <button onclick="addPhrase()" class="bg-indigo-600 hover:bg-indigo-500 px-5 py-2 rounded-lg text-sm font-semibold" aria-label="フレーズを追加">追加</button>
+    </div>
+    <div class="bg-gray-900 rounded-2xl p-6">
+      <h2 class="text-lg font-semibold mb-4">保存済み練習フレーズ</h2>
+      <div id="custom-phrase-list" class="space-y-3"></div>
+      <p id="custom-empty" class="text-gray-500 text-sm text-center py-4">まだフレーズがありません</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const BUILTIN_PHRASES = [
+  { en: 'How are you doing?', ipa: 'haʊ ɑːr juː duːɪŋ', ja: '元気ですか？' },
+  { en: 'I really appreciate it.', ipa: 'aɪ rɪəli əpriːʃieɪt ɪt', ja: 'とても感謝しています。' },
+  { en: 'Could you please repeat that?', ipa: 'kʊd juː pliːz rɪpiːt ðæt', ja: 'もう一度言っていただけますか？' },
+  { en: 'I\'d like to make a reservation.', ipa: 'aɪd laɪk tuː meɪk ə rezərveɪʃən', ja: '予約をしたいのですが。' },
+  { en: 'The weather is lovely today.', ipa: 'ðə weðər ɪz lʌvli tədeɪ', ja: '今日はとてもいい天気ですね。' },
+  { en: 'Let me think about that.', ipa: 'let miː θɪŋk əbaʊt ðæt', ja: '少し考えさせてください。' },
+  { en: 'I\'m looking forward to it.', ipa: 'aɪm lʊkɪŋ fɔːrwərd tuː ɪt', ja: 'とても楽しみにしています。' },
+  { en: 'Could you speak more slowly please?', ipa: 'kʊd juː spiːk mɔːr sloʊli pliːz', ja: 'もっとゆっくり話していただけますか？' },
+  { en: 'That sounds like a great idea.', ipa: 'ðæt saʊndz laɪk ə greɪt aɪdiə', ja: 'それは素晴らしいアイデアですね。' },
+  { en: 'I\'ll get right back to you.', ipa: 'aɪl get raɪt bæk tuː juː', ja: 'すぐに折り返しご連絡します。' },
+];
+
+let customPhrases = JSON.parse(localStorage.getItem('shadowing-phrases') || '[]');
+
+function saveCustom() { localStorage.setItem('shadowing-phrases', JSON.stringify(customPhrases)); }
+
+function speakText(text) {
+  if (!window.speechSynthesis) { alert('お使いのブラウザは音声合成に対応していません'); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US'; utter.rate = 0.85;
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.startsWith('en'));
+  if (enVoice) utter.voice = enVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+function phraseCard(p, removable) {
+  const div = document.createElement('div');
+  div.className = 'bg-gray-800 rounded-xl p-4';
+  const top = document.createElement('div');
+  top.className = 'flex items-start justify-between gap-2';
+  const left = document.createElement('div');
+  left.className = 'flex-1 min-w-0';
+  const en = document.createElement('div');
+  en.className = 'font-medium text-white text-sm';
+  en.textContent = p.en;
+  const ipa = document.createElement('div');
+  ipa.className = 'ipa text-indigo-300 text-sm mt-1';
+  ipa.textContent = p.ipa ? '/' + p.ipa + '/' : '';
+  const ja = document.createElement('div');
+  ja.className = 'text-gray-400 text-xs mt-1';
+  ja.textContent = p.ja || '';
+  left.appendChild(en); if(p.ipa) left.appendChild(ipa); if(p.ja) left.appendChild(ja);
+
+  const btns = document.createElement('div');
+  btns.className = 'flex gap-2 flex-shrink-0';
+  const playBtn = document.createElement('button');
+  playBtn.className = 'text-xs bg-indigo-700 hover:bg-indigo-600 px-3 py-1.5 rounded-lg';
+  playBtn.textContent = '▶ 再生';
+  playBtn.setAttribute('aria-label', p.en + ' を再生');
+  playBtn.addEventListener('click', () => speakText(p.en));
+  btns.appendChild(playBtn);
+  if (removable) {
+    const del = document.createElement('button');
+    del.className = 'text-xs text-gray-500 hover:text-red-400';
+    del.textContent = '✕';
+    del.setAttribute('aria-label', 'フレーズを削除');
+    del.addEventListener('click', () => {
+      customPhrases = customPhrases.filter(cp => cp.en !== p.en);
+      saveCustom(); renderCustom();
+    });
+    btns.appendChild(del);
+  }
+  top.appendChild(left); top.appendChild(btns);
+  div.appendChild(top);
+  return div;
+}
+
+function renderPhrases() {
+  const list = document.getElementById('phrase-list');
+  list.innerHTML = '';
+  BUILTIN_PHRASES.forEach(p => list.appendChild(phraseCard(p, false)));
+}
+
+function renderCustom() {
+  const list = document.getElementById('custom-phrase-list');
+  const empty = document.getElementById('custom-empty');
+  list.innerHTML = '';
+  if (customPhrases.length === 0) { empty.style.display=''; return; }
+  empty.style.display='none';
+  customPhrases.forEach(p => list.appendChild(phraseCard(p, true)));
+}
+
+function addPhrase() {
+  const en = document.getElementById('pr-en').value.trim();
+  const ipa = document.getElementById('pr-ipa').value.trim();
+  const ja = document.getElementById('pr-ja').value.trim();
+  if (!en) { alert('英文フレーズを入力してください'); return; }
+  customPhrases.push({ en, ipa, ja });
+  saveCustom(); renderCustom();
+  document.getElementById('pr-en').value = '';
+  document.getElementById('pr-ipa').value = '';
+  document.getElementById('pr-ja').value = '';
+}
+
+function showTab(name) {
+  ['sounds','phrases','practice'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('hidden', t !== name);
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', ['sounds','phrases','practice'][i] === name);
+    btn.setAttribute('aria-selected', ['sounds','phrases','practice'][i] === name ? 'true' : 'false');
+  });
+  if (name === 'phrases') renderPhrases();
+  if (name === 'practice') renderCustom();
+}
+
+// Init voices
+if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => {};
+renderCustom();
+</script>
+</body>
+</html>
